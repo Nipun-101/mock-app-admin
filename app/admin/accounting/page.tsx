@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Modal, Typography, message } from "antd";
 import {
@@ -44,6 +45,8 @@ type AccountingCard = {
   tint: string;
   shadow: string;
   clickable?: boolean;
+  /** A card that opens its own page instead of a dialog. */
+  href?: string;
 };
 
 type AccountingSection = {
@@ -229,6 +232,7 @@ function sections(overview: AccountingOverview): AccountingSection[] {
           label: "Payments received",
           value: formatMoney(money.paymentsReceived),
           description: "Primary payments that were captured, including ones later refunded.",
+          href: "/admin/accounting/payments",
           icon: <DollarOutlined />,
           accent: "#1677ff",
           tint: "linear-gradient(180deg, #e6f4ff 0%, #ffffff 72%)",
@@ -308,7 +312,7 @@ function AccountingCardView({
         >
           {item.icon}
         </span>
-        {item.clickable ? (
+        {item.clickable || item.href ? (
           <span className="text-xs font-medium text-slate-400 transition-colors group-hover:text-slate-600">
             View details
           </span>
@@ -330,6 +334,22 @@ function AccountingCardView({
     </div>
   );
 
+  const interactive =
+    "group h-full w-full cursor-pointer rounded-2xl transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+  if (item.href) {
+    return (
+      <Link
+        href={item.href}
+        className={`block ${interactive}`}
+        style={{ outlineColor: item.accent }}
+        aria-label={`${item.label}. View details`}
+      >
+        {body}
+      </Link>
+    );
+  }
+
   if (!item.clickable || !onOpen) {
     return body;
   }
@@ -338,7 +358,7 @@ function AccountingCardView({
     <button
       type="button"
       onClick={onOpen}
-      className="group h-full w-full cursor-pointer rounded-2xl border-0 bg-transparent p-0 text-left transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+      className={`${interactive} border-0 bg-transparent p-0 text-left`}
       style={{ outlineColor: item.accent }}
       aria-label={`${item.label}. View details`}
     >
@@ -548,6 +568,9 @@ export default function AccountingPage() {
             {section.intro}
             {section.title === "People"
               ? " Click Paid users for the product breakdown."
+              : null}
+            {section.title === "Money"
+              ? " Click Payments received for date-wise figures and GST."
               : null}
           </Paragraph>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">

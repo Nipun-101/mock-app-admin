@@ -86,6 +86,20 @@ describe("AccountingPage", () => {
     });
   });
 
+  it("links only the Payments received card to the payments report", async () => {
+    getOverview.mockResolvedValue({
+      message: "Accounting overview retrieved successfully",
+      data: overview,
+    });
+
+    render(<AccountingPage />);
+
+    expect(
+      await screen.findByRole("link", { name: "Payments received. View details" })
+    ).toHaveAttribute("href", "/admin/accounting/payments");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+  });
+
   it("opens a product breakdown when Paid users is clicked", async () => {
     getOverview.mockResolvedValue({
       message: "Accounting overview retrieved successfully",
