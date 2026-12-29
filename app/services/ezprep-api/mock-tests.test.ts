@@ -14,6 +14,7 @@ vi.mock("./browser-client", () => ({
 const get = vi.mocked(ezPrepApiClient.get);
 const post = vi.mocked(ezPrepApiClient.post);
 const patch = vi.mocked(ezPrepApiClient.patch);
+const del = vi.mocked(ezPrepApiClient.delete);
 
 const payload = {
   totalQuestions: 10,
@@ -31,11 +32,12 @@ beforeEach(() => {
 });
 
 describe("mockTestsApi", () => {
-  it("lists, gets, creates, and updates", async () => {
+  it("lists, gets, creates, renames, and removes", async () => {
     await mockTestsApi.list({ page: 1, search: "upsc" });
     await mockTestsApi.get("m1");
     await mockTestsApi.create(payload);
-    await mockTestsApi.update("m1", { ...payload, title: undefined as never });
+    await mockTestsApi.rename("m1", "New title");
+    await mockTestsApi.remove("m1");
 
     expect(get).toHaveBeenCalledWith("/v1/mock-tests", {
       searchParams: { page: 1, search: "upsc" },
@@ -48,7 +50,9 @@ describe("mockTestsApi", () => {
       subject: "s1",
       difficultyDistribution: { easy: 4, medium: 4, hard: 2 },
     });
-    expect(patch.mock.calls[0][0]).toBe("/v1/mock-tests/m1");
-    expect(patch.mock.calls[0][1]).not.toHaveProperty("title");
+    expect(patch).toHaveBeenCalledWith("/v1/mock-tests/m1", {
+      title: "New title",
+    });
+    expect(del).toHaveBeenCalledWith("/v1/mock-tests/m1");
   });
 });

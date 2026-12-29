@@ -85,6 +85,8 @@ export interface SprintExamRef {
 
 export interface SprintTest {
   id: string;
+  canDelete?: boolean;
+  deleteBlockedReason?: string;
   title?: string;
   description?: string;
   totalQuestions: number;

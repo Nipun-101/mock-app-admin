@@ -24,6 +24,7 @@ import type {
   FullMockExamListItem,
   FullMockTestListItem,
 } from "./types";
+import { PublishedTestActions } from "@/app/components/PublishedTestActions";
 
 const { Title } = Typography;
 const { Search } = Input;
@@ -418,13 +419,29 @@ export default function FullMockTestsPage() {
       title: "Actions",
       key: "actions",
       render: (record: FullMockTestListItem) => (
-        <Button
-          type="link"
-          size="small"
-          onClick={() => router.push(`/admin/full-mock-tests/${record.id}`)}
-        >
-          View
-        </Button>
+        <Space>
+          <Button
+            type="link"
+            size="small"
+            onClick={() => router.push(`/admin/full-mock-tests/${record.id}`)}
+          >
+            View
+          </Button>
+          <PublishedTestActions
+            test={record}
+            api={fullMockApi}
+            onRenamed={fetchPublished}
+            onDeleted={() => {
+              // Step back if that was the last row on a later page.
+              if (published.length === 1 && publishedPagination.current > 1) {
+                setPublishedPagination((prev) => ({ ...prev, current: prev.current - 1 }));
+              } else {
+                void fetchPublished();
+              }
+            }}
+            onDeleteFailed={fetchPublished}
+          />
+        </Space>
       ),
     },
   ];
