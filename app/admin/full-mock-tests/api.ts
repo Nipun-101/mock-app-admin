@@ -108,6 +108,17 @@ export const fullMockApi = {
     });
   },
 
+  rename(id: string, title: string) {
+    return ezPrepApiClient.patch<ApiItemResponse<{ id: string; title: string }>>(
+      `${BASE}/${id}`,
+      { title }
+    );
+  },
+
+  remove(id: string) {
+    return ezPrepApiClient.delete<ApiMessageResponse>(`${BASE}/${id}`);
+  },
+
   getPublished(id: string) {
     return ezPrepApiClient.get<ApiItemResponse<FullMockTestListItem>>(
       `${BASE}/${id}`

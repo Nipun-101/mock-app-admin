@@ -9,6 +9,7 @@ import { showConfirmModal } from '@/components/ConfirmModal';
 import { useRouter } from "next/navigation";
 import { catalogApi, formatEzPrepError, mockTestsApi, refId, type Exam } from "@/app/services/ezprep-api";
 import { setFormValue } from "@/app/lib/form-store";
+import { PublishedTestActions } from "@/app/components/PublishedTestActions";
 import { AccessModeSwitch } from "@/app/components/AccessModeSwitch";
 import { topicWiseDraftsApi } from "./api";
 import type { TopicWiseDraftListItem } from "./types";
@@ -153,6 +154,20 @@ export default function MockTestsPage() {
           >
             View
           </Button>
+          <PublishedTestActions
+            test={record}
+            api={mockTestsApi}
+            onRenamed={fetchMockTests}
+            onDeleted={() => {
+              // Step back if that was the last row on a later page.
+              if (mockTests.length === 1 && pagination.current > 1) {
+                setPagination((prev) => ({ ...prev, current: prev.current - 1 }));
+              } else {
+                void fetchMockTests();
+              }
+            }}
+            onDeleteFailed={fetchMockTests}
+          />
         </Space>
       ),
     },

@@ -2,8 +2,8 @@ import { ezPrepApiClient } from "./browser-client";
 import {
   ApiItemResponse,
   ApiListResponse,
+  ApiMessageResponse,
   omitEmpty,
-  omitUndefined,
 } from "./envelope";
 import { NamedRef } from "./catalog";
 
@@ -49,6 +49,8 @@ export interface MockTest {
   shuffleOptions: boolean;
   showResultsImmediately: boolean;
   isActive: boolean;
+  canDelete?: boolean;
+  deleteBlockedReason?: string;
   difficultyDistribution?: DifficultyDistribution;
   questions?: MockTestQuestion[];
   questionIds?: MockTestQuestion[];
@@ -100,10 +102,14 @@ export const mockTestsApi = {
     );
   },
 
-  update(id: string, body: CreateMockTestPayload) {
-    return ezPrepApiClient.patch<ApiItemResponse<MockTest>>(
+  rename(id: string, title: string) {
+    return ezPrepApiClient.patch<ApiItemResponse<{ id: string; title: string }>>(
       `/v1/mock-tests/${id}`,
-      omitUndefined(body as Record<string, unknown>)
+      { title }
     );
+  },
+
+  remove(id: string) {
+    return ezPrepApiClient.delete<ApiMessageResponse>(`/v1/mock-tests/${id}`);
   },
 };

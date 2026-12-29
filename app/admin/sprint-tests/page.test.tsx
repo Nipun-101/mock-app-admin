@@ -173,7 +173,7 @@ describe("SprintTestsPage", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Review" }));
     expect(router.push).toHaveBeenCalledWith("/admin/sprint-tests/drafts/draft-1");
     fireEvent.click(screen.getByRole("button", { name: "View" }));
-    expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
     expect(router.push).toHaveBeenCalledWith("/admin/sprint-tests/sp-1");
+    expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
   });
 });

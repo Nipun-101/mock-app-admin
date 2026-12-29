@@ -317,9 +317,9 @@ describe("MockTestsPage", () => {
     expect(push).toHaveBeenCalledWith("/admin/mock-tests/mt-1");
   });
 
-  it("does not offer delete for a published test", async () => {
+  it("keeps delete disabled unless the server allows it", async () => {
     await renderReady();
-    expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "View" })).toBeInTheDocument();
   });
 

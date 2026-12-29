@@ -21,6 +21,7 @@ import { showConfirmModal } from "@/components/ConfirmModal";
 import { catalogApi } from "@/app/services/ezprep-api";
 import { formatEzPrepError, sprintTestsApi } from "./api";
 import type { SprintDraftListItem, SprintTest } from "./types";
+import { PublishedTestActions } from "@/app/components/PublishedTestActions";
 import { AccessModeSwitch } from "@/app/components/AccessModeSwitch";
 import { SPRINT_SIZE_OPTIONS } from "./types";
 
@@ -353,6 +354,20 @@ export default function SprintTestsPage() {
                     >
                       View
                     </Button>
+                    <PublishedTestActions
+                      test={record}
+                      api={sprintTestsApi}
+                      onRenamed={fetchPublished}
+                      onDeleted={() => {
+                        // Step back if that was the last row on a later page.
+                        if (published.length === 1 && pagination.current > 1) {
+                          setPagination((prev) => ({ ...prev, current: prev.current - 1 }));
+                        } else {
+                          void fetchPublished();
+                        }
+                      }}
+                      onDeleteFailed={fetchPublished}
+                    />
                   </Space>
                 ),
               },

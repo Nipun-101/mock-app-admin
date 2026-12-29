@@ -151,6 +151,8 @@ export interface ExamSummary {
 }
 
 export interface FullMockTestListItem {
+  canDelete?: boolean;
+  deleteBlockedReason?: string;
   id: string;
   title?: string;
   description?: string;
