@@ -93,12 +93,14 @@ export default function MockTestsPage() {
       title: "Test Title",
       dataIndex: "title",
       key: "title",
+      width: "16%",
       render: (title: string) => title || '-',
     },
     {
       title: "Duration",
       dataIndex: "durationInMinutes",
       key: "duration",
+      width: "9%",
       responsive: ['md', 'lg', 'xl', 'xxl'] as Breakpoint[],
       render: (duration: number) => `${duration} mins`,
     },
@@ -106,35 +108,40 @@ export default function MockTestsPage() {
       title: "Questions",
       dataIndex: "totalQuestions",
       key: "totalQuestions",
+      width: "9%",
     },
     {
       title: "Exam",
       dataIndex: "exam",
       key: "exam",
+      width: "14%",
       render: (exam: any) => (
-        <Tag color="cyan">{exam?.name || 'N/A'}</Tag>
+        <EllipsisTag color="cyan">{exam?.name || 'N/A'}</EllipsisTag>
       ),
     },
     {
       title: "Subject",
       dataIndex: "subject",
       key: "subject",
+      width: "14%",
       render: (subject: any) => (
-        <Tag color="blue">{subject?.name || 'N/A'}</Tag>
+        <EllipsisTag color="blue">{subject?.name || 'N/A'}</EllipsisTag>
       ),
     },
     {
       title: "Topic",
       dataIndex: "topic",
       key: "topic",
+      width: "14%",
       render: (topic: any) => (
-        topic ? <Tag color="purple">{topic.name}</Tag> : '-'
+        topic ? <EllipsisTag color="purple">{topic.name}</EllipsisTag> : '-'
       ),
     },
     {
       title: "Status",
       dataIndex: "isActive",
       key: "isActive",
+      width: "8%",
       responsive: ['lg', 'xl', 'xxl'] as Breakpoint[],
       render: (isActive: boolean) => (
         <Tag color={isActive ? 'green' : 'red'}>
@@ -145,11 +152,13 @@ export default function MockTestsPage() {
     {
       title: "Actions",
       key: "actions",
+      width: "16%",
       render: (record: any) => (
-        <Space>
+        <Space size={0} wrap>
           <Button 
             type="link" 
             size="small"
+            className="!px-1"
             onClick={() => router.push(`/admin/mock-tests/${record.id}`)}
           >
             View
@@ -818,6 +827,8 @@ export default function MockTestsPage() {
             dataSource={mockTests}
             rowKey="id"
             loading={tableLoading}
+            tableLayout="fixed"
+            scroll={{ x: 900 }}
             pagination={{
               current: pagination.current,
               pageSize: pagination.pageSize,
